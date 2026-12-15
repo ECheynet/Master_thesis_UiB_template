@@ -1,0 +1,41 @@
+% Use compact subject-specific labels. Duplicate or join branches if needed.
+% A shared method can replace the separate method boxes.
+\begin{figure}[!btp]
+\centering
+\begin{tikzpicture}[
+  box/.style={rounded corners=2pt,align=center,inner sep=5pt,
+              minimum height=10mm,font=\small},
+  wide/.style={box,text width=.83\linewidth,fill=black!5,draw},
+  branch/.style={box,text width=.38\linewidth,fill=white,draw},
+  flow/.style={-{Stealth[length=2mm]},draw,line width=.65pt},
+  node distance=7mm]
+  \node[wide,font=\bfseries] (main) {\ShortMain};
+  \ifTwoQuestions
+    \node[branch,below=of main,xshift=-.235\linewidth] (q1) {\textbf{RQ1}\\\ShortOne};
+    \node[branch,below=of main,xshift=.235\linewidth] (q2) {\textbf{RQ2}\\\ShortTwo};
+    \node[branch,below=of q2] (m2) {Data and method for RQ2};
+    \node[branch,below=of m2] (f2) {Finding for RQ2};
+    \draw[flow] (main.south -| q2) -- (q2);
+    \draw[flow] (q2) -- (m2);
+    \draw[flow] (m2) -- (f2);
+  \else
+    \node[branch,below=of main] (q1) {\textbf{RQ1}\\\ShortOne};
+  \fi
+  \node[branch,below=of q1] (m1) {Data and method for RQ1};
+  \node[branch,below=of m1] (f1) {Finding for RQ1};
+  \draw[flow] (main.south -| q1) -- (q1);
+  \draw[flow] (q1) -- (m1);
+  \draw[flow] (m1) -- (f1);
+  \coordinate (base) at (current bounding box.south);
+  \node[wide,below=7mm of base] (study)
+    {\textbf{Critical reflection}\\What does the study design allow us to conclude?};
+  \draw[flow] (f1) -- (study.north -| f1);
+  \ifTwoQuestions\draw[flow] (f2) -- (study.north -| f2);\fi
+  \node[wide,below=of study] (answer) {Answer to the main question};
+  \node[wide,below=of answer,font=\small\bfseries] (contribution) {Scientific contribution};
+  \draw[flow] (study) -- (answer);
+  \draw[flow] (answer) -- (contribution);
+\end{tikzpicture}
+\caption[How the evidence addresses the research questions]{How the evidence addresses the research questions. \placeholder{Replace the diagram labels with short descriptions of your work and adapt the connections to your study.}}
+\label{fig:overview}
+\end{figure}

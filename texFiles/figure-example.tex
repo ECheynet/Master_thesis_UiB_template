@@ -1,0 +1,28 @@
+% This page illustrates a photograph imported from figures/. Delete the
+% clearpage when integrating a figure into the flow of your own chapter.
+\clearpage
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{dragonSpaceship.jpg}
+  \caption[Dragon spacecraft above a coastline]{The Dragon spacecraft above a coastline. Two solar arrays extend from opposite sides of the spacecraft. Photograph by ESA/A.~Gerst, via
+  \href{https://commons.wikimedia.org/wiki/File:SpaceX_Dragon_16_-_3.jpg}{Wikimedia Commons}
+  (\href{https://creativecommons.org/licenses/by-sa/2.0/}{CC BY-SA 2.0}, resized).}
+  \label{fig:dragon}
+\end{figure}
+
+\cue{Introducing a figure}
+{\color{black!65}Use \verb|\cref{fig:dragon}| to refer to the figure by number, since its position may change. Tell the reader what to look for and why it matters.}
+
+\exampletext{The dark solar arrays make the spacecraft visible against the bright land surface (\cref{fig:dragon}).}
+
+\cue{Preparing a figure for the thesis}
+\begin{itemize}[leftmargin=*,itemsep=3pt,topsep=4pt]
+  \item \placeholder{Draw your own schematics. Export plots as vector PDFs. Use high-resolution JPEGs for photographs. Avoid screenshots.}
+  \item \placeholder{Make labels about the same size as the caption text. Save the file in \texttt{figures/} and set its width relative to the line width.}\par
+    {\small\verb|\includegraphics[width=0.7\linewidth]{dragonSpaceship.jpg}|}
+  \item \placeholder{Use \texttt{[t!]} or \texttt{[b!]} for top or bottom placement. Put \texttt{\string\caption} below the figure, followed by \texttt{\string\label}.}
+  \item \placeholder{Define symbols, abbreviations and panels. Credit the source. For an adaptation, write \emph{Adapted from} and cite the original source.}
+\end{itemize}
+% For a vector plot, swap the includegraphics line for e.g.
+% \includegraphics[width=\linewidth]{my-plot.pdf}
+% Give the figure a unique label and update the reference in the text.

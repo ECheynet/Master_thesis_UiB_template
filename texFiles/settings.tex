@@ -1,0 +1,72 @@
+% Layout for a single-sided digital thesis. Set the size once in MAIN.tex.
+\usepackage{etoolbox}
+\ifdefstring{\PaperSize}{B5}{%
+  \usepackage[b5paper,margin=25mm]{geometry}
+}{\ifdefstring{\PaperSize}{A4}{%
+  \usepackage[a4paper,margin=40mm]{geometry}
+}{\PackageError{Thesis}{Unsupported paper size. Choose B5 or A4 in MAIN.tex}{Set the PaperSize command to B5 or A4.}}}
+
+\IfFileExists{norsk.ldf}{\usepackage[norsk,british]{babel}}{%
+  \usepackage[british]{babel}
+  \babelprovide[import=nb]{norsk}}
+
+% Keep the book class's chapter, section, caption and paragraph styles.
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,subcaption,booktabs,tabularx,enumitem}
+\graphicspath{{figures/}}
+\renewcommand{\baselinestretch}{1.06}
+\frenchspacing
+\usepackage{microtype}
+\usepackage{mathptmx,amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{tikz}
+\usepackage{pgfplots} % Editable example plot in Chapter 4
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% Keep the original alternating running heads on consecutive digital pages.
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\headheight}{15pt}
+\renewcommand{\chaptermark}[1]{\markboth{\small #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\small \thesection\ #1}}
+\renewcommand{\headrulewidth}{0.6pt}
+\fancyhead[L]{\ifodd\value{page}\rightmark\else\thepage\fi}
+\fancyhead[R]{\ifodd\value{page}\thepage\else\leftmark\fi}
+
+\usepackage[unicode,colorlinks,urlcolor=blue,citecolor=blue,linkcolor=black,
+  pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
+\hypersetup{pdftitle={\ThesisTitle},pdfauthor={\ThesisAuthor},pdfsubject={\ThesisDegree}}
+\usepackage{bookmark}
+\usepackage{cleveref}
+\Crefname{figure}{Figure}{Figures}
+\Crefname{equation}{Equation}{Equations}
+\Crefname{table}{Table}{Tables}
+\crefname{figure}{Fig.}{Figs.}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{table}{Table}{Tables}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+% siunitx v3 is recommended. The speed example also works on small installations.
+\IfFileExists{siunitx.sty}{\usepackage{siunitx}}{}
+\ifdefined\si
+  \newcommand{\speed}[1]{\SI{#1}{\metre\per\second}}
+\else
+  \newcommand{\speed}[1]{\ensuremath{#1\,\mathrm{m\,s^{-1}}}}
+\fi
+
+% Replace each entire placeholder with your own prose. The log gives a final reminder.
+\newif\ifPromptsRemain
+\DeclareRobustCommand{\placeholder}[1]{\global\PromptsRemaintrue{\color{black!65}#1}}
+\AtEndDocument{\ifPromptsRemain
+  \typeout{THESIS REMINDER: grey prompts remain. Review the submission checklist.}
+\fi}
+\newcommand{\cue}[1]{\par\addvspace{9pt}\noindent
+  {\bfseries#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\inlinecue}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\exampletext}[1]{\par\smallskip\noindent
+  \begingroup\small\textbf{Illustrative wording.} #1\par\endgroup}
+\newcommand{\rqline}[2]{\par\smallskip\noindent
+  \hangindent=3.5em\hangafter=1\makebox[3.5em][l]{\bfseries#1}#2\par}
