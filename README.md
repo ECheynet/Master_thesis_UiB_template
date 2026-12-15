@@ -2,7 +2,7 @@
 
 **Developed by Etienne Cheynet**
 
-[Preview the complete thesis (PDF)](UiB_Master_B5.pdf) · [Open the main LaTeX file](MAIN.tex) · [Citation information](CITATION.cff)
+[Preview the complete thesis (PDF)](UiB_Master_B5.pdf) · [Open the main LaTeX file](UiB_Master_B5.tex) · [Citation information](CITATION.cff)
 
 This template is for students writing a master's thesis as a monograph at the University of Bergen (UiB). It includes six chapters, an editable visual abstract and two appendices. The default page size is **ISO B5 (176 × 250 mm)**. A4 is also available.
 
@@ -11,17 +11,17 @@ This is an independent template. Check your programme’s requirements before su
 ## Get started
 
 1. Download the repository using **Code → Download ZIP**.
-2. In Overleaf, choose **New Project → Upload Project** and upload the ZIP. Set `MAIN.tex` as the main document and select **pdfLaTeX**. Compile once before editing.
-3. In [MAIN.tex](MAIN.tex), enter your name, thesis title, optional subtitle, degree and year. Leave `\ThesisSubtitle` empty if you have no subtitle.
+2. In Overleaf, choose **New Project → Upload Project** and upload the ZIP. Set `UiB_Master_B5.tex` as the main document and select **pdfLaTeX**. Compile once before editing.
+3. In [UiB_Master_B5.tex](UiB_Master_B5.tex), enter your name, thesis title, optional subtitle, degree and year. Leave `\ThesisSubtitle` empty if you have no subtitle.
 4. Enter the research questions in [questions.tex](texFiles/questions.tex). Start with [the introduction](texFiles/1-introduction.tex) and replace the grey prompts, including the surrounding `\placeholder{...}` commands, with your own text.
 
-For a local build, extract the ZIP and run the following command in the directory containing `MAIN.tex`. Use a recent TeX distribution with pdfLaTeX, BibTeX, Norwegian language support, `apacite`, `siunitx` (v3), TikZ, PGFPlots, `doi` and `titlesec`.
+For a local build, extract the ZIP and run the following command in the directory containing `UiB_Master_B5.tex`. Use a recent TeX distribution with pdfLaTeX, BibTeX, Norwegian language support, `apacite`, `siunitx` (v3), TikZ, PGFPlots, `doi` and `titlesec`.
 
 ```sh
-latexmk -pdf MAIN.tex
+latexmk -pdf UiB_Master_B5.tex
 ```
 
-The local build creates `MAIN.pdf`. The [sample PDF](UiB_Master_B5.pdf) stays separate.
+The local build creates `UiB_Master_B5.pdf`. The [sample PDF](UiB_Master_B5.pdf) stays separate.
 
 ## Write the thesis
 
@@ -49,7 +49,7 @@ This also removes the second branch of the visual abstract. Edit the short label
 
 ## Page size and optional material
 
-Select the page size at the top of [MAIN.tex](MAIN.tex) and recompile from scratch.
+Select the page size at the top of [UiB_Master_B5.tex](UiB_Master_B5.tex) and recompile from scratch.
 
 | Format | Page size | Setting |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Select the page size at the top of [MAIN.tex](MAIN.tex) and recompile from scrat
 
 Both formats use a single-sided layout with a title page. ISO B5 uses 25 mm margins and A4 uses 40 mm margins.
 
-| Option in `MAIN.tex` | Include | Omit |
+| Option in `UiB_Master_B5.tex` | Include | Omit |
 | --- | --- | --- |
 | Programme, department and faculty | `\ShowProgrammetrue` | `\ShowProgrammefalse` (default) |
 | Visual abstract | `\VisualAbstracttrue` (default) | `\VisualAbstractfalse` |
