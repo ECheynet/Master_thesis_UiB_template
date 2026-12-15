@@ -1,0 +1,39 @@
+\chapter{Results}\label{ch:results}
+% Use informative headings such as "Forecast error during rapid wind shifts".
+% Repeat this reasoning for each meaningful result. You need not split the
+% prose into four subsections. Remove the cues and illustrative table.
+\placeholder{Introduce the question and the purpose of the comparison.}
+
+\inlinecue{Describe.}
+\placeholder{What changed, by how much and under which conditions? Give the reference value, units and relevant uncertainty.}
+
+\inlinecue{Interpret.}
+\placeholder{Which mechanism might explain the observation? Distinguish what you observed from what you infer. Weigh competing explanations.}
+
+\inlinecue{Discuss.}
+\placeholder{Compare the finding with theory and published work. Could differences in data, conditions or methods explain a disagreement? Cite the evidence.}
+
+\inlinecue{Connect to the question.}
+\placeholder{How does this finding help answer the research question? What remains unresolved?}
+
+\medskip
+\noindent\textbf{Illustrative comparison.}
+Did the six-hour forecast improve equally at both sites? The error fell by \qty{0.4}{\metre\per\second} at site A and \qty{0.1}{\metre\per\second} at site B (\cref{tab:error}). The larger initial error at A leaves more room for improvement. The relative gain was also larger at A (\qty{33}{\percent}) than at B (\qty{10}{\percent}).
+% A difference alone does not establish its cause. In the thesis, follow up
+% with a supported explanation and relate the finding to the question.
+\begin{table}[!b]
+  \centering
+  \caption{Six-hour wind speed forecasts on matched test periods. Values are synthetic mean absolute errors.}
+  \label{tab:error}
+  \begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+    \toprule
+    Site & Original (\unit{\metre\per\second}) & Corrected (\unit{\metre\per\second}) \\
+    \midrule
+    A & 1.2 & 0.8 \\
+    B & 1.0 & 0.9 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+% This optional example adds a different comparison to the one in the table.
+\input{texFiles/plot-example}

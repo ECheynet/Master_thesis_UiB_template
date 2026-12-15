@@ -1,0 +1,26 @@
+% Optional. Add \chapter{...} for each additional appendix.
+% Keep the essential reasoning in the main chapters. Use this space for
+% detailed derivations, instrument specifications and supplementary tests.
+\chapter{Code and data availability}\label{app:reproducibility}
+\placeholder{State where the data and code can be found. Give the dataset identifiers, release or commit used for the thesis, a persistent link where available and any access conditions. If sharing is restricted, describe what can be shared and how access may be requested.}
+
+\placeholder{Describe the software environment, dependencies, input files, settings and commands needed to reproduce a principal figure or table. Identify which files you created or modified. If no repository is available, document the procedure here.}
+
+\cue{Example of a processing diagram}
+\placeholder{Replace \cref{fig:processing} with your own diagram or figure. Indicate which steps a reader should reproduce and what intermediate output to check.}
+\begin{figure}[!b]
+\centering
+\begin{tikzpicture}[stepbox/.style={draw,fill=black!5,rounded corners=2pt,
+  align=center,text width=.21\linewidth,minimum height=14mm,
+  font=\small},node distance=.075\linewidth]
+  \node[stepbox] (input) {Raw\\records};
+  \node[stepbox,right=of input] (filter) {Quality\\control};
+  \node[stepbox,right=of filter] (out) {Retained\\records};
+  \draw[-{Stealth},thick] (input) -- (filter);
+  \draw[-{Stealth},thick] (filter) -- (out);
+\end{tikzpicture}
+% For an external figure, replace the tikzpicture with e.g.
+% \includegraphics[width=.95\linewidth]{my-figure.pdf}
+\caption{Example of a quality control step. A record enters the analysis only if it passes the checks described in \cref{ch:methods}.}
+\label{fig:processing}
+\end{figure}
