@@ -1,0 +1,63 @@
+% !TeX program = pdflatex
+% Compile MAIN.tex. Start here, then edit texFiles/questions.tex and the chapters.
+\documentclass[12pt,oneside,openany]{book}
+\newcommand{\PaperSize}{B5} % B5 (176 x 250 mm) or A4 (210 x 297 mm)
+
+\newcommand{\ThesisTitle}{Title of the thesis less than 100 characters}
+\newcommand{\ThesisSubtitle}{} % Optional. Leave empty to omit.
+\newcommand{\ThesisAuthor}{FirstName LastName}
+\newcommand{\ThesisDegree}{Master of Science Degree}
+% Optional programme details. Set \ShowProgrammetrue below to print them.
+\newif\ifShowProgramme
+\ShowProgrammefalse
+\newcommand{\ThesisProgramme}{Master's Programme in Energy}
+\newcommand{\ThesisDepartment}{Geophysical Institute}
+\newcommand{\ThesisFaculty}{Faculty of Science and Technology}
+\newcommand{\ThesisUniversity}{University of Bergen, Norway}
+\newcommand{\ThesisYear}{\the\year} % Replace with a fixed year for submission.
+
+\newif\ifVisualAbstract
+\VisualAbstracttrue % Change to \VisualAbstractfalse to omit the diagram.
+\newif\ifShowChecklist
+\ShowChecklisttrue % Change to \ShowChecklistfalse to omit the checklist appendix.
+\input{texFiles/settings}
+\input{texFiles/questions}
+
+\begin{document}
+\frontmatter
+\input{texFiles/titlepage}
+\input{texFiles/acknowledgements} % Optional
+\input{texFiles/abstract}
+\input{texFiles/sammendrag}      % Adapt to the language requirements of your programme.
+\input{texFiles/ai-declaration}
+\clearpage
+\pdfbookmark[0]{Contents}{contents}
+\begingroup
+  \linespread{1}\selectfont % Keep the contents compact on B5.
+  \tableofcontents
+\endgroup
+% \input{texFiles/notation}      % Optional list of symbols and abbreviations
+% \clearpage\pdfbookmark[0]{List of figures}{figures}\listoffigures
+% \clearpage\pdfbookmark[0]{List of tables}{tables}\listoftables
+
+\mainmatter
+\input{texFiles/1-introduction}
+\input{texFiles/2-background}
+\input{texFiles/3-methods}
+\input{texFiles/4-results}
+\input{texFiles/5-critical-reflection}
+\input{texFiles/6-conclusions}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{apacite}
+\bibliography{references}
+
+\appendix
+\renewcommand{\chaptermark}[1]{\markboth{\small Appendix \thechapter. #1}{}}
+\input{texFiles/appendix} % Remove or adapt. Keep a record of code and data availability.
+\ifShowChecklist
+  \input{texFiles/checklist}
+\fi
+\end{document}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this template, please cite it using the information below."
+type: software
+title: "LaTeX template for a master's thesis at UiB"
+authors:
+  - family-names: Cheynet
+    given-names: Etienne
+abstract: >-
+  A LaTeX template for a master's thesis written as a monograph at the
+  University of Bergen. It includes an editable visual abstract, figure
+  examples and a submission checklist. It supports ISO B5 and A4.
+keywords:
+  - LaTeX
+  - master's thesis
+  - University of Bergen
+  - monograph
