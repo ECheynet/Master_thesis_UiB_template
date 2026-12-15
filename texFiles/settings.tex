@@ -1,0 +1,111 @@
+% Packages and settings of the UiB master's thesis template.
+% Edit the thesis information and options in MAIN.tex.
+% Add a package only when you need it to avoid conflicts.
+
+\ifdefined\pdfminorversion \pdfminorversion=7 \fi
+
+%% ---- Page layout: ISO B5 or A4, selected in MAIN.tex ----
+\usepackage{etoolbox}
+\ifdefstring{\PaperSize}{B5}{%
+  \usepackage[b5paper,margin=25mm]{geometry}
+}{\ifdefstring{\PaperSize}{A4}{%
+  \usepackage[a4paper,margin=40mm]{geometry}
+}{\PackageError{Thesis}{Unsupported paper size. Choose B5 or A4 in MAIN.tex}{Set the PaperSize command to B5 or A4.}}}
+\renewcommand{\baselinestretch}{1.06}
+\frenchspacing
+\raggedbottom              % Leave spare space at the bottom of the page.
+\setcounter{tocdepth}{1}    % Show chapters and sections in the contents.
+
+%% ---- Language, font and encoding ----
+\usepackage[T1]{fontenc}
+\IfFileExists{norsk.ldf}{%
+  \usepackage[norsk,UKenglish]{babel}
+}{% Use Babel's Bokmal locale if the Norwegian language files are absent.
+  \usepackage[UKenglish]{babel}
+  \babelprovide[import=nb]{norsk}
+}
+\usepackage{mathptmx}        % Times
+\renewcommand{\ttdefault}{lmtt} % Scalable T1 typewriter font for LaTeX examples
+\usepackage{amsmath,amssymb} % Equations and checklist boxes
+\usepackage{microtype}
+
+%% ---- Units: \qty{10}{\metre\per\second}, \unit{\metre}, \num{1e-3} ----
+\usepackage{siunitx}
+
+%% ---- Figures and tables: use [tb] for top or bottom placement ----
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{subcaption}
+\usepackage{booktabs,tabularx}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}        % Editable example plot in Chapter 4
+\pgfplotsset{compat=1.17}
+
+%% ---- Lists and abbreviations ----
+\usepackage{enumitem}
+\newlist{abbrv}{itemize}{1}
+\setlist[abbrv,1]{label=,labelwidth=1in,align=parleft,
+  itemsep=0.1\baselineskip,leftmargin=!}
+
+%% ---- Template placeholders: replace each grey [prompt] with your text ----
+\newif\ifPromptsRemain
+\DeclareRobustCommand{\placeholder}[1]{\global\PromptsRemaintrue\textcolor{gray}{[#1]}}
+\AtEndDocument{\ifPromptsRemain
+  \typeout{THESIS REMINDER: grey prompts remain. Review the submission checklist.}
+\fi}
+\newcommand{\cue}[1]{\par\addvspace{9pt}\noindent
+  {\bfseries#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\inlinecue}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\exampletext}[1]{\par\smallskip\noindent
+  \begingroup\small\textbf{Illustrative wording.} #1\par\endgroup}
+\newcommand{\rqline}[2]{\par\smallskip\noindent
+  \hangindent=3.5em\hangafter=1\makebox[3.5em][l]{\bfseries#1}#2\par}
+
+%% ---- References: \citet{key} gives Hotaling (2020), \citep{key} gives (Hotaling, 2020) ----
+\usepackage[natbibapa]{apacite}
+
+%% ---- Headers and footers ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancypagestyle{plain}{% No header or page number on chapter opening pages.
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\setlength{\headheight}{15pt}
+\renewcommand{\chaptermark}[1]{\markboth{\small #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\small \thesection\ #1}}
+\renewcommand{\headrulewidth}{0.6pt}
+\fancyhf{}
+% Alternate section and chapter headings without inserting blank pages.
+\fancyhead[L]{\ifodd\value{page}\rightmark\else\thepage\fi}
+\fancyhead[R]{\ifodd\value{page}\thepage\else\leftmark\fi}
+
+%% ---- Chapter titles: bold, ragged right, no hyphenation ----
+\usepackage{titlesec}
+\newcommand{\chapterfont}{\normalfont\bfseries\huge\raggedright\hyphenpenalty=10000}
+\titleformat{\chapter}[display]{\chapterfont}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{name=\chapter,numberless}[display]{\chapterfont}{}{0pt}{\Huge}
+
+%% ---- Links and cross-references ----
+\usepackage[unicode,colorlinks,urlcolor=blue,citecolor=blue,linkcolor=black,
+  pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
+\hypersetup{pdftitle={\ThesisTitle},pdfauthor={\ThesisAuthor},pdfsubject={\ThesisDegree}}
+\def\UrlBreaks{\do\/\do-}
+\usepackage{doi}           % Keep DOIs clickable in the reference list.
+\renewcommand{\doitext}{}   % apacite already prints the DOI prefix.
+\usepackage{bookmark}
+\usepackage{cleveref}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}

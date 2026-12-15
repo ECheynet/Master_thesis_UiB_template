@@ -1,0 +1,11 @@
+% Write the questions here once. The full wording appears in Chapters 1 and 6.
+% To use ONE sub-question, set \QuestionTwo to {} (no spaces between braces).
+\newcommand{\MainQuestion}{\placeholder{What is the main scientific question your thesis answers?}}
+\newcommand{\QuestionOne}{\placeholder{What do you need to establish first?}}
+\newcommand{\QuestionTwo}{\placeholder{Which further question helps you answer the main question?}}
+% Keep these short labels to one or two lines. Edit the diagram in visual-abstract.tex.
+\newcommand{\ShortMain}{Main research question}
+\newcommand{\ShortOne}{First sub-question}
+\newcommand{\ShortTwo}{Second sub-question}
+\newif\ifTwoQuestions
+\ifdefempty{\QuestionTwo}{\TwoQuestionsfalse}{\TwoQuestionstrue}

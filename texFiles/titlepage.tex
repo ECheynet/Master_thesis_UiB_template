@@ -1,0 +1,22 @@
+% Original UiB master's title page, with optional subtitle and programme.
+% Count the title page once, including in single-sided documents.
+\thispagestyle{empty}
+\pdfbookmark[0]{Title page}{title}
+\begin{center}
+  {\linespread{1.1}\Huge\textbf{\ThesisTitle}\par}
+  \ifdefempty{\ThesisSubtitle}{}{\medskip{\Large\ThesisSubtitle\par}}
+  \vspace{8ex}
+
+  {\Large
+    \textbf{\ThesisAuthor}\par
+    \includegraphics[width=0.48\columnwidth]{UiBmerkegrayscaleV8}\par
+    Thesis for \ThesisDegree{} at the \ThesisUniversity\par
+    \ifShowProgramme
+      \medskip{\normalsize\ThesisProgramme\par\ThesisDepartment\par\ThesisFaculty\par}
+    \fi
+    \vfill
+    \ThesisYear\par
+    \vfill
+  }
+\end{center}
+\clearpage
